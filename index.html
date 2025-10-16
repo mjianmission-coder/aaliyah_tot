@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Liyang 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      color: white;
+      background: url("jungle.jpg") no-repeat center center/cover;
+      background-size: cover;
+      transition: background 2s ease-in-out;
+      position: relative;
+    }
+
+    /* Transparent lamp style */
+    .lamp {
+      width: 200px;
+      position: absolute;
+      bottom: 60px;
+      cursor: pointer;
+      transition: transform 0.3s ease, bottom 1s ease, left 1s ease;
+      z-index: 5;
+    }
+
+    .lamp:hover {
+      transform: scale(1.1);
+    }
+
+    /* Genie */
+    .genie {
+      position: absolute;
+      bottom: 160px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: floatUp 2s ease forwards;
+      z-index: 10;
+    }
+
+    .genie img {
+      width: 180px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+      margin-bottom: 15px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(100px) scale(0.6);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .message {
+      font-size: 1.1rem;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px 25px;
+      border-radius: 15px;
+      max-width: 400px;
+      line-height: 1.5;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+      text-align: center;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Magic smoke */
+    .magic-smoke {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      bottom: 120px;
+      background: radial-gradient(circle, rgba(255,255,255,0.4), transparent);
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0;
+      animation: smoke 2s ease-in-out;
+      z-index: 2;
+    }
+
+    @keyframes smoke {
+      0% { transform: scale(0.5) translateY(0); opacity: 0; }
+      50% { transform: scale(1.5) translateY(-50px); opacity: 1; }
+      100% { transform: scale(2) translateY(-100px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🪔 Magic Lamp (transparent background) -->
+  <img src="lamp.png" alt="Magic Lamp" class="lamp" id="lamp">
+
+  <!-- 🧞 Genie Section -->
+  <div class="genie" id="genie">
+    <img src="genie.png" alt="Genie">
+    <div class="message">
+      🧞‍♀️✨ <br>
+      <strong>Happy Birthday Liyang! 🎉</strong> <br><br>
+      Enjoy your day — I hope that you are doing fine mentally, emotionally, and spiritually.  
+      Padayon kanunay ug pag-ampo kanunay nga malikay ka sa red flag 😆  
+      Haha kidding aside, tuon ug ampo dako.  
+      <br><br>🎂 HAPPY BIRTHDAY!!!!!!!!!!!!! 🎉
+    </div>
+  </div>
+
+  <script>
+    const lamp = document.getElementById('lamp');
+    const genie = document.getElementById('genie');
+    let clicked = false;
+
+    lamp.addEventListener('click', () => {
+      if (clicked) return;
+      clicked = true;
+
+      // Smoke animation
+      const smoke = document.createElement('div');
+      smoke.classList.add('magic-smoke');
+      document.body.appendChild(smoke);
+
+      // Move lamp slightly to the side
+      lamp.style.left = "50px";
+      lamp.style.bottom = "50px";
+
+      // Switch to fireworks background and show genie
+      setTimeout(() => {
+        document.body.style.background = 'url("fireworks.gif") no-repeat center center/cover';
+        smoke.remove();
+        genie.style.display = 'flex';
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
